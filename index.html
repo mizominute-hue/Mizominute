@@ -23,7 +23,7 @@
         }
 
         .top-header {
-            background: #f5f5f5;  /* White smoke background */
+            background: #f5f5f5;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             padding: 0.6rem 1rem;
             position: sticky;
@@ -32,12 +32,10 @@
             border-bottom: 1px solid #e0e0e0;
         }
 
-        /* Logo section - top row - REMOVED heading and logo */
         .logo-row {
             display: none;
         }
 
-        /* Logo Styles - REMOVED */
         .logo-container {
             display: none;
         }
@@ -51,14 +49,12 @@
             display: none;
         }
 
-        /* Bottom row - Login on left, Cart on right */
         .action-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
-        /* Login section - left side */
         .login-section {
             display: flex;
             align-items: center;
@@ -110,7 +106,7 @@
             display: none;
             position: absolute;
             background: white;
-            min-width: 160px;
+            min-width: 180px;
             box-shadow: 0 8px 16px rgba(0,0,0,0.1);
             border-radius: 16px;
             z-index: 1;
@@ -137,7 +133,107 @@
             display: block;
         }
 
-        /* Cart Icon - Right side */
+        /* Settings Popup Styles */
+        .settings-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 1.5rem;
+            border-radius: 24px;
+            z-index: 1600;
+            width: 90%;
+            max-width: 450px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .settings-popup.show {
+            display: block;
+        }
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #87CEEB;
+        }
+        .settings-section {
+            margin-bottom: 25px;
+        }
+        .settings-section h3 {
+            font-size: 1rem;
+            color: #87CEEB;
+            margin-bottom: 12px;
+        }
+        .settings-field {
+            margin-bottom: 15px;
+        }
+        .settings-field label {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .settings-field input, 
+        .settings-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+        .settings-field input:focus, 
+        .settings-field textarea:focus {
+            border-color: #87CEEB;
+        }
+        .settings-field textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .settings-preview {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .settings-preview-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #87CEEB;
+            cursor: pointer;
+        }
+        .settings-save-btn {
+            background: #87CEEB;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .settings-save-btn:hover {
+            background: #5ba3c7;
+        }
+        .address-saved-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
         .cart-icon-header {
             background: #87CEEB;
             color: #1e1e2f;
@@ -168,7 +264,6 @@
             font-size: 0.75rem;
         }
 
-        /* Hide old cart wrapper */
         .cart-button-wrapper {
             display: none;
         }
@@ -463,23 +558,22 @@
             background: white;
             border-radius: 20px;
             overflow: hidden;
+            flex-direction: column;
         }
         .modal-image {
-            flex: 1;
             padding: 20px;
             background: #f5f5f5;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .modal-image img { max-width: 100%; max-height: 500px; object-fit: contain; }
+        .modal-image img { max-width: 100%; max-height: 300px; object-fit: contain; }
         .modal-comments {
-            flex: 1;
             padding: 20px;
             background: white;
             display: flex;
             flex-direction: column;
-            max-height: 600px;
+            max-height: 400px;
         }
         .comments-header {
             display: flex;
@@ -800,7 +894,9 @@
         .cart-overlay {
             position: fixed;
             top: 0; right: 0;
-            width: 380px; height: 100vh;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
             background: white;
             transform: translateX(100%);
             transition: 0.25s;
@@ -948,8 +1044,8 @@
             padding: 2rem;
             border-radius: 24px;
             z-index: 2000;
-            width: 90%;
-            max-width: 1000px;
+            width: 95%;
+            max-width: 1200px;
             max-height: 85vh;
             overflow-y: auto;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
@@ -969,6 +1065,7 @@
             display: flex;
             gap: 10px;
             align-items: center;
+            flex-wrap: wrap;
         }
         .admin-search-box input {
             padding: 8px 15px;
@@ -1110,7 +1207,7 @@
         .checkout-modal, .success-modal, .order-details-modal, .backdrop, .tracking-timeline, .order-card, .status-badge {
             /* existing styles */
         }
-        .checkout-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 24px; z-index: 1200; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        .checkout-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 1.5rem; border-radius: 24px; z-index: 1200; width: 95%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
         .checkout-modal.show { display: block; }
         .checkout-form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
         .checkout-form input, .checkout-form textarea, .checkout-form select { padding: 12px 15px; border: 2px solid #ddd; border-radius: 30px; font-size: 16px; outline: none; width: 100%; }
@@ -1118,7 +1215,7 @@
         .order-summary { background: #f8f9fa; padding: 15px; border-radius: 20px; margin: 10px 0; }
         .success-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 24px; z-index: 1300; width: 90%; max-width: 400px; text-align: center; }
         .success-modal.show { display: block; }
-        .order-details-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 24px; z-index: 1400; width: 90%; max-width: 650px; max-height: 80vh; overflow-y: auto; }
+        .order-details-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 1.5rem; border-radius: 24px; z-index: 1400; width: 95%; max-width: 650px; max-height: 80vh; overflow-y: auto; }
         .order-details-modal.show { display: block; }
         .backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 180; display: none; }
         .backdrop.show { display: block; }
@@ -1131,6 +1228,8 @@
         .status-out-for-delivery { background: #cce5ff; color: #004085; }
         .status-delivered { background: #d1ecf1; color: #0c5460; }
         .status-cancelled { background: #f8d7da; color: #721c24; }
+        .status-on-the-way { background: #cce5ff; color: #004085; }
+        .status-out-of-stock { background: #f8d7da; color: #721c24; }
         .delivery-time-badge {
             background: #e8f5e9;
             color: #2e7d32;
@@ -1141,10 +1240,74 @@
             margin-top: 8px;
         }
         
+        /* Admin Users Grid View */
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .user-card {
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 15px;
+            background: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .user-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 12px;
+            border: 3px solid #87CEEB;
+            display: block;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 8px 0 4px;
+            color: #1e1e2f;
+        }
+
+        .user-phone {
+            font-size: 0.75rem;
+            color: #87CEEB;
+            margin-bottom: 8px;
+        }
+
+        .user-address-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+
+        .admin-tab-btn {
+            transition: all 0.2s ease;
+        }
+
+        .admin-tab-btn.active {
+            background: #87CEEB !important;
+            color: white !important;
+        }
+        
         /* Mobile Responsive Adjustments */
         @media (max-width: 768px) {
             .modal-content { flex-direction: column; }
-            .cart-overlay { width: 100%; }
+            .cart-overlay { width: 100%; max-width: 100%; }
             .login-logo { width: 45px; height: 45px; }
             .login-logo i { font-size: 26px; }
             .brand-mizo-pop, .brand-minute-pop { font-size: 1.5rem; }
@@ -1167,6 +1330,23 @@
                 font-size: 0.8rem;
                 max-width: 80px;
             }
+            
+            .slide-card, .gift-card {
+                flex: 0 0 140px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+            
+            .dropdown-content {
+                position: fixed;
+                top: auto;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                margin-top: 5px;
+            }
         }
         
         @media (max-width: 480px) {
@@ -1181,6 +1361,10 @@
             .profile-name {
                 font-size: 0.75rem;
                 max-width: 60px;
+            }
+            
+            .slide-card, .gift-card {
+                flex: 0 0 130px;
             }
         }
         
@@ -1216,12 +1400,9 @@
 </head>
 <body>
     <header class="top-header">
-        <!-- Row 1: Logo centered - REMOVED -->
         <div class="logo-row" style="display: none;"></div>
         
-        <!-- Row 2: Login button on left, Cart icon on right -->
         <div class="action-row">
-            <!-- Login button - Left side -->
             <div class="login-section">
                 <div class="profile-dropdown" id="profileDropdown" style="display: none;">
                     <div class="profile-login" id="profileLoginBtn">
@@ -1232,11 +1413,12 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="dropdown-content">
-                        <a href="#" id="yourOrderLink"><i class="fas fa-box"></i> Your Order</a>
-                        <a href="#" id="trackOrderLink"><i class="fas fa-map-marker-alt"></i> Track Order</a>
-                        <a href="#" id="supportLink"><i class="fas fa-headset"></i> Support</a>
-                        <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
-                    </div>
+    <a href="#" id="yourOrderLink"><i class="fas fa-box"></i> Your Order</a>
+    <a href="#" id="trackOrderLink"><i class="fas fa-map-marker-alt"></i> Track Order</a>
+    <a href="#" id="settingsLink"><i class="fas fa-cog"></i> Settings</a>
+    <a href="#" id="supportLink"><i class="fas fa-headset"></i> Support</a>
+    <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
                 </div>
                 <div class="profile-login" id="loginOnlyBtn" style="display: flex;">
                     <div class="profile-pic">
@@ -1247,7 +1429,6 @@
                 </div>
             </div>
             
-            <!-- Cart Icon - Right side -->
             <button class="cart-icon-header" id="openCartBtn">
                 <i class="fas fa-shopping-cart"></i>
                 <span class="cart-text-small" id="cartItemsText">Items 0</span>
@@ -1256,7 +1437,6 @@
         </div>
     </header>
 
-    <!-- Cart Button Wrapper - Hidden -->
     <div class="cart-button-wrapper" style="display: none;"></div>
 
     <div class="search-container">
@@ -1271,7 +1451,6 @@
     <!-- PRODUCT SECTIONS - START                         -->
     <!-- =============================================== -->
     
-    <!-- MizoMinute Special Section - TOP SLIDE -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">⭐ MizoMinute Special</h3>
@@ -1283,7 +1462,6 @@
         </div>
     </div>
     
-    <!-- Snacks Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🍿 Snacks</h3>
@@ -1295,7 +1473,6 @@
         </div>
     </div>
 
-    <!-- Drinks Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🥤 Drinks</h3>
@@ -1307,7 +1484,6 @@
         </div>
     </div>
 
-    <!-- Gift Items Slide (between Drinks and Frozen) -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🎁 Gift Items</h3>
@@ -1319,7 +1495,6 @@
         </div>
     </div>
 
-    <!-- Frozen Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">❄️ Frozen</h3>
@@ -1331,7 +1506,6 @@
         </div>
     </div>
 
-    <!-- Lunch & Dinner Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🍽️ Lunch & Dinner</h3>
@@ -1343,7 +1517,6 @@
         </div>
     </div>
 
-    <!-- NEW: Kitchen's Essentials Slide under Lunch & Dinner -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🍳 Kitchen's Essentials</h3>
@@ -1355,7 +1528,6 @@
         </div>
     </div>
 
-    <!-- Flowers Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🌸 Flowers</h3>
@@ -1367,7 +1539,6 @@
         </div>
     </div>
 
-    <!-- Skincare Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">💆 Skincare</h3>
@@ -1379,7 +1550,6 @@
         </div>
     </div>
 
-    <!-- Mizo Product Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🧺 Mizo Product</h3>
@@ -1391,7 +1561,6 @@
         </div>
     </div>
 
-    <!-- Electronics Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">📱 Electronics</h3>
@@ -1403,7 +1572,6 @@
         </div>
     </div>
 
-    <!-- Tobacco Section -->
     <div class="slider-container">
         <div class="slider-header">
             <h3 class="slider-title">🚬 Tobacco</h3>
@@ -1457,22 +1625,75 @@
         </div>
     </div>
 
+    <!-- Settings Popup -->
+    <div class="settings-popup" id="settingsPopup">
+        <div class="settings-header">
+            <h2><i class="fas fa-cog"></i> Settings</h2>
+            <span class="close-popup" onclick="closeSettingsPopup()">&times;</span>
+        </div>
+        <div class="settings-section">
+            <h3>Profile Information</h3>
+            <div class="settings-preview">
+                <img id="settingsProfilePreview" class="settings-preview-img" src="" onclick="document.getElementById('settingsProfileInput').click()" style="cursor:pointer;">
+                <input type="file" id="settingsProfileInput" accept="image/*" style="display: none;" onchange="updateSettingsProfileImage(event)">
+            </div>
+            <div class="settings-field">
+                <label>Full Name</label>
+                <input type="text" id="settingsName" placeholder="Your full name">
+            </div>
+            <div class="settings-field">
+                <label>Phone Number</label>
+                <input type="tel" id="settingsPhone" placeholder="Phone number" readonly disabled style="background:#f5f5f5;">
+            </div>
+        </div>
+        <div class="settings-section">
+            <h3>Delivery Address <span class="address-saved-badge"><i class="fas fa-check-circle"></i> Saved after first order</span></h3>
+            <div class="settings-field">
+                <label>House No./Flat No.</label>
+                <input type="text" id="settingsHouseNo" placeholder="House/Flat number">
+            </div>
+            <div class="settings-field">
+                <label>Street/Area</label>
+                <input type="text" id="settingsAddress" placeholder="Street address">
+            </div>
+            <div class="settings-field">
+                <label>Landmark</label>
+                <input type="text" id="settingsLandmark" placeholder="Nearby landmark">
+            </div>
+            <div class="settings-field">
+                <label>City</label>
+                <input type="text" id="settingsCity" value="Aizawl" readonly style="background:#f5f5f5;">
+            </div>
+        </div>
+        <button class="settings-save-btn" onclick="saveSettings()">Save Changes</button>
+    </div>
+
     <!-- Support Popup -->
     <div class="support-popup" id="supportPopup">
         <span class="close-popup" onclick="closeSupportPopup()">&times;</span>
         <h2><i class="fas fa-headset"></i> Support Center</h2>
         <div class="support-options">
-            <div class="support-card" id="emailSupportBtn">
-                <i class="fas fa-envelope"></i>
-                <h4>Email</h4>
-                <p>Get help via email</p>
-            </div>
-            <a href="https://www.instagram.com/mizo.minute/" target="_blank" class="support-card" id="instagramSupportBtn">
-                <i class="fab fa-instagram"></i>
-                <h4>Instagram</h4>
-                <p>Follow us @mizo.minute</p>
-            </a>
-        </div>
+    <div class="support-card" id="emailSupportBtn">
+        <i class="fas fa-envelope"></i>
+        <h4>Email</h4>
+        <p>Get help via email</p>
+    </div>
+    <a href="https://www.facebook.com/profile.php?id=61578475594529" target="_blank" class="support-card" id="facebookSupportBtn">
+        <i class="fab fa-facebook"></i>
+        <h4>Facebook</h4>
+        <p>Follow us on Facebook</p>
+    </a>
+    <a href="https://wa.me/919876543210?text=Hello%20MizoMinute%2C%20I%20need%20help" target="_blank" class="support-card" id="whatsappSupportBtn">
+        <i class="fab fa-whatsapp"></i>
+        <h4>WhatsApp</h4>
+        <p>Chat with us on WhatsApp</p>
+    </a>
+    <a href="https://www.instagram.com/mizo.minute/" target="_blank" class="support-card" id="instagramSupportBtn">
+        <i class="fab fa-instagram"></i>
+        <h4>Instagram</h4>
+        <p>Follow us @mizo.minute</p>
+    </a>
+</div>
         <div id="supportDetailArea"></div>
         <button class="support-close" onclick="closeSupportPopup()">Close</button>
     </div>
@@ -1563,17 +1784,22 @@
     <!-- Admin Panel -->
     <div class="admin-panel" id="adminPanel">
         <div class="admin-header">
-            <h2><i class="fas fa-user-shield"></i> Admin Dashboard - Order Management</h2>
-            <div class="admin-search-box">
-                <input type="text" id="adminSearchInput" placeholder="Search by customer name...">
-                <button onclick="filterAdminOrders()"><i class="fas fa-search"></i> Search</button>
-                <button onclick="clearAdminSearch()" style="background:#6c757d;">Clear</button>
+            <h2><i class="fas fa-user-shield"></i> Admin Dashboard</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="admin-tab-btn" id="adminOrdersTab" style="background:#87CEEB; color:white; border:none; padding:8px 20px; border-radius:30px; cursor:pointer;">📦 Orders</button>
+                <button class="admin-tab-btn" id="adminUsersTab" style="background:#e0e0e0; color:#333; border:none; padding:8px 20px; border-radius:30px; cursor:pointer;">👥 Users & Photos</button>
+                <button class="admin-close-btn" onclick="closeAdminPanel()" style="background:#6c757d; color:white; border:none; padding:8px 20px; border-radius:30px; cursor:pointer;">Close</button>
             </div>
-            <button class="admin-close-btn" onclick="closeAdminPanel()">Close</button>
+        </div>
+        <div class="admin-search-box" id="adminSearchBox" style="margin-bottom:15px; display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="adminSearchInput" placeholder="Search by customer name...">
+            <button onclick="filterAdminOrders()"><i class="fas fa-search"></i> Search</button>
+            <button onclick="clearAdminSearch()" style="background:#6c757d;">Clear</button>
         </div>
         <div class="admin-orders-list" id="adminOrdersList">
             <div class="loading-spinner">Loading orders...</div>
         </div>
+        <div class="users-grid" id="adminUsersGrid" style="display: none;"></div>
     </div>
 
     <!-- Admin Login Modal -->
@@ -1609,7 +1835,6 @@
         // ===============================================
         
         let products = [
-            // MIZOMINUTE SPECIAL SECTION (20 products)
             { id:1, name:"Mizo Special Combo", description:"Best seller combo pack", price:499, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776426877/7up_Lays_moq1np.jpg", tag:"MizoMinute" },
             { id:2, name:"Weekend Party Pack", description:"Party essentials", price:699, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776428037/66047f1514d8b27ac542a03f-assortment-sweets-gift-box-baklava_vvrs59.jpg", tag:"MizoMinute" },
             { id:3, name:"Family Dinner Pack", description:"Complete family meal", price:899, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776426973/34583_wvkbae.webp", tag:"MizoMinute" },
@@ -1630,8 +1855,6 @@
             { id:18, name:"Gaming Combo 2", description:"Energy drinks + snacks", price:549, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776076711/Ferrero_Rocher_rgodof.jpg", tag:"MizoMinute" },
             { id:19, name:"Office Snack Box 2", description:"Daily office snacks", price:399, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776076942/Bournville_oa5awp.jpg", tag:"MizoMinute" },
             { id:20, name:"Midnight Cravings 2", description:"Late night special", price:349, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776076881/Hershey_s_h0kf5k.webp", tag:"MizoMinute" },
-            
-            // SNACKS SECTION (20 products)
             { id:21, name:"Lays Classic Salted", description:"Crispy potato chips", price:20, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776075727/Lays_uaiokk.jpg", tag:"Snacks" },
             { id:22, name:"Kurkure Masala Munch", description:"Crunchy corn snacks", price:20, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776075800/KurKure_bpnkl8.jpg", tag:"Snacks" },
             { id:23, name:"Pringles Original", description:"Stackable potato crisps", price:120, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776075852/Pringles_Original_pz2loz.jpg", tag:"Snacks" },
@@ -1652,8 +1875,6 @@
             { id:38, name:"Ferrero Rocher", description:"Premium chocolate", price:180, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776076711/Ferrero_Rocher_rgodof.jpg", tag:"Snacks" },
             { id:39, name:"Hershey's", description:"Milk chocolate", price:90, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776076942/Bournville_oa5awp.jpg", tag:"Snacks" },
             { id:40, name:"Bournville", description:"Dark chocolate", price:160, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776076881/Hershey_s_h0kf5k.webp", tag:"Snacks" },
-            
-            // DRINKS SECTION (20 products)
             { id:41, name:"Coca Cola", description:"Refreshing soda", price:40, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776427419/Coca_edtoyw.jpg", tag:"Drinks" },
             { id:42, name:"Pepsi", description:"Cold drink", price:40, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776427428/pepsi_pbric3.jpg", tag:"Drinks" },
             { id:43, name:"Sprite", description:"Lemon flavored", price:40, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776427433/spride_y2lhkp.webp", tag:"Drinks" },
@@ -1674,8 +1895,6 @@
             { id:58, name:"Coke Zero", description:"Zero sugar cola", price:45, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082046/Iris_Bouquet_hzq1uu.jpg", tag:"Drinks" },
             { id:59, name:"Diet Pepsi", description:"Low calorie", price:45, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082123/Dahlia_Bunch_r10rln.jpg", tag:"Drinks" },
             { id:60, name:"Slice", description:"Mango drink", price:50, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082202/Zinnia_Bouquet_b0ma7s.jpg", tag:"Drinks" },
-            
-            // GIFT ITEMS SECTION (10 products)
             { id:1001, name:"Birthday Gift Hamper", description:"Complete birthday surprise", price:499, images:["https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=200","https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=200"], tag:"Gift" },
             { id:1002, name:"Anniversary Special", description:"Romantic gift set", price:699, images:["https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=200","https://images.unsplash.com/photo-1519741497674-611481863552?w=200"], tag:"Gift" },
             { id:1003, name:"Chocolate Bouquet", description:"Assorted chocolates", price:349, images:["https://images.unsplash.com/photo-1511381939415-e44015466834?w=200","https://images.unsplash.com/photo-1549007953-9f8b50b0a8b1?w=200"], tag:"Gift" },
@@ -1686,8 +1905,6 @@
             { id:1008, name:"Festival Special", description:"Diwali gift box", price:649, images:["https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=200","https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=200"], tag:"Gift" },
             { id:1009, name:"Coffee Lover's Pack", description:"Premium coffee set", price:549, images:["https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=200","https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=200"], tag:"Gift" },
             { id:1010, name:"Spa Gift Set", description:"Relaxation kit", price:699, images:["https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?w=200","https://images.unsplash.com/photo-1601721042207-9de1b7d3c9a4?w=200"], tag:"Gift" },
-            
-            // FROZEN SECTION (20 products)
             { id:61, name:"Ice Cream Vanilla", description:"Creamy vanilla", price:80, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776428168/ch_ab7bke.webp", tag:"Frozen" },
             { id:62, name:"Ice Cream Chocolate", description:"Rich chocolate", price:80, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776428176/frozen-chicken-nuggets_jnzce9.jpg", tag:"Frozen" },
             { id:63, name:"Ice Cream Strawberry", description:"Strawberry flavor", price:80, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776428182/Row_beef_lcyoov.jpg", tag:"Frozen" },
@@ -1708,8 +1925,6 @@
             { id:78, name:"Frozen Fruits", description:"Mixed fruits", price:110, image:"https://static.wixstatic.com/media/11062b_9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f~mv2.jpg", tag:"Frozen" },
             { id:79, name:"Frozen Smoothie Pack", description:"Smoothie mix", price:130, image:"https://static.wixstatic.com/media/11062b_0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a~mv2.jpg", tag:"Frozen" },
             { id:80, name:"Kulfi", description:"Traditional ice cream", price:70, image:"https://static.wixstatic.com/media/11062b_1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b~mv2.jpg", tag:"Frozen" },
-            
-            // LUNCH & DINNER SECTION (30 products)
             { id:81, name:"Chicken Biryani", description:"Aromatic rice with chicken", price:250, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082667/Chicken_Biryani_wu4h7l.jpg", tag:"Meal" },
             { id:82, name:"Veg Thali", description:"Complete vegetarian meal", price:180, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082377/veg-thali_mfdwys.jpg", tag:"Meal" },
             { id:83, name:"Butter Chicken", description:"Creamy tomato curry", price:320, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082369/Butter_Chicken_amovgn.jpg", tag:"Meal" },
@@ -1740,8 +1955,6 @@
             { id:108, name:"Onion Rings", description:"Crispy fried onions", price:90, image:"https://static.wixstatic.com/media/11062b_9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d~mv2.jpg", tag:"Meal" },
             { id:109, name:"Garlic Bread", description:"Toasted bread with garlic", price:70, image:"https://static.wixstatic.com/media/11062b_0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e~mv2.jpg", tag:"Meal" },
             { id:110, name:"Cheese Pizza", description:"Cheesy pizza", price:349, image:"https://static.wixstatic.com/media/11062b_1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f~mv2.jpg", tag:"Meal" },
-            
-            // NEW KITCHEN ESSENTIALS (20 products)
             { id:10001, name:"Non-Stick Fry Pan", description:"Premium non-stick coating", price:599, image:"https://images.unsplash.com/photo-1584990347449-b85a5e5d8a4a?w=200", tag:"Kitchen" },
             { id:10002, name:"Stainless Steel Kadhai", description:"Deep cooking vessel", price:899, image:"https://images.unsplash.com/photo-1585515320310-2590d6a2f96a?w=200", tag:"Kitchen" },
             { id:10003, name:"Pressure Cooker", description:"5L aluminium cooker", price:1299, image:"https://images.unsplash.com/photo-1584990347449-b85a5e5d8a4a?w=200", tag:"Kitchen" },
@@ -1762,8 +1975,6 @@
             { id:10018, name:"Rolling Pin", description:"Marble rolling pin", price:379, image:"https://images.unsplash.com/photo-1585515320310-2590d6a2f96a?w=200", tag:"Kitchen" },
             { id:10019, name:"Garlic Press", description:"Stainless steel crusher", price:199, image:"https://images.unsplash.com/photo-1593618998160-340db0f6d0b5?w=200", tag:"Kitchen" },
             { id:10020, name:"Oil Dispenser", description:"Glass bottle with pourer", price:299, image:"https://images.unsplash.com/photo-1584990347449-b85a5e5d8a4a?w=200", tag:"Kitchen" },
-            
-            // FLOWERS SECTION (20 products)
             { id:111, name:"Red Rose Bouquet", description:"Fresh red roses", price:299, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776080603/Red_Rose_Bouquet_lxont9.jpg", tag:"Flowers" },
             { id:112, name:"Sunflower Bunch", description:"Bright sunflowers", price:249, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776080749/Sunflower_Bunch_yl1dnd.jpg", tag:"Flowers" },
             { id:113, name:"Lily Arrangement", description:"Elegant white lilies", price:399, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776080704/Lily_Arrangement_yt37yr.jpg", tag:"Flowers" },
@@ -1784,8 +1995,6 @@
             { id:128, name:"Iris Bouquet", description:"Beautiful irises", price:289, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082046/Iris_Bouquet_hzq1uu.jpg", tag:"Flowers" },
             { id:129, name:"Dahlia Bunch", description:"Stunning dahlias", price:319, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082123/Dahlia_Bunch_r10rln.jpg", tag:"Flowers" },
             { id:130, name:"Zinnia Bouquet", description:"Vibrant zinnias", price:239, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776082202/Zinnia_Bouquet_b0ma7s.jpg", tag:"Flowers" },
-            
-            // SKINCARE SECTION (20 products)
             { id:131, name:"Face Wash", description:"Gentle cleansing", price:150, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083216/Face_Wash_Leeford_bkkfgz.png", tag:"Skincare" },
             { id:132, name:"Moisturizer", description:"Hydrating cream", price:250, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083219/Moisturizer_r7uu5h.jpg", tag:"Skincare" },
             { id:133, name:"Sunscreen SPF 50", description:"UV protection", price:350, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083332/Sunscreen_SPF_50_cfjmsr.jpg", tag:"Skincare" },
@@ -1806,8 +2015,6 @@
             { id:148, name:"Retinol Cream", description:"Anti-aging cream", price:420, image:"https://static.wixstatic.com/media/11062b_9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f~mv2.jpg", tag:"Skincare" },
             { id:149, name:"Hyaluronic Acid", description:"Intense hydration", price:390, image:"https://static.wixstatic.com/media/11062b_0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a~mv2.jpg", tag:"Skincare" },
             { id:150, name:"Niacinamide Serum", description:"Pore minimizing", price:340, image:"https://static.wixstatic.com/media/11062b_1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b~mv2.jpg", tag:"Skincare" },
-            
-            // MIZO PRODUCT SECTION (20 products)
             { id:151, name:"Mizo Handloom", description:"Traditional handloom", price:499, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083700/Wireless_Earbuds_mblylb.jpg", tag:"Mizo Product" },
             { id:152, name:"Mizo Shawl", description:"Warm traditional shawl", price:799, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083704/Power_Bank_10000mAh_q000qr.jpg", tag:"Mizo Product" },
             { id:153, name:"Mizo Bamboo Craft", description:"Handmade bamboo items", price:299, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083795/Smart_Watch_e606ce.jpg", tag:"Mizo Product" },
@@ -1828,8 +2035,6 @@
             { id:168, name:"Mizo Incense", description:"Traditional incense", price:100, image:"https://static.wixstatic.com/media/11062b_9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b~mv2.jpg", tag:"Mizo Product" },
             { id:169, name:"Mizo Musical Instrument", description:"Traditional instrument", price:899, image:"https://static.wixstatic.com/media/11062b_0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c~mv2.jpg", tag:"Mizo Product" },
             { id:170, name:"Mizo Wall Hanging", description:"Decorative wall piece", price:349, image:"https://static.wixstatic.com/media/11062b_1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d~mv2.jpg", tag:"Mizo Product" },
-            
-            // ELECTRONICS SECTION (40 products)
             { id:171, name:"Wireless Earbuds", description:"Bluetooth earphones", price:999, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083700/Wireless_Earbuds_mblylb.jpg", tag:"Electronics" },
             { id:172, name:"Power Bank 10000mAh", description:"Portable charger", price:799, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083704/Power_Bank_10000mAh_q000qr.jpg", tag:"Electronics" },
             { id:173, name:"Smart Watch", description:"Fitness tracker", price:2499, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776083795/Smart_Watch_e606ce.jpg", tag:"Electronics" },
@@ -1870,8 +2075,6 @@
             { id:208, name:"Extender", description:"WiFi range extender", price:1299, image:"https://static.wixstatic.com/media/11062b_9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d~mv2.jpg", tag:"Electronics" },
             { id:209, name:"HDMI Adapter", description:"USB-C to HDMI", price:499, image:"https://static.wixstatic.com/media/11062b_0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e~mv2.jpg", tag:"Electronics" },
             { id:210, name:"Car Charger", description:"Fast car charger", price:299, image:"https://static.wixstatic.com/media/11062b_1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f~mv2.jpg", tag:"Electronics" },
-            
-            // TOBACCO SECTION (20 products)
             { id:211, name:"Silkcut", description:"Classic full flavor", price:70, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776249180/cut_kuob5l.jpg", tag:"Tobacco" },
             { id:212, name:"WillsFlake", description:"Smooth premium", price:80, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776249185/Flake_y3jt32.jpg", tag:"Tobacco" },
             { id:213, name:"GoldFlake", description:"Mild cigarette", price:100, image:"https://res.cloudinary.com/dvb54d0nu/image/upload/v1776249319/Gold_vaoals.jpg", tag:"Tobacco" },
@@ -1903,8 +2106,8 @@
         let ordersUnsubscribe = null;
         let currentDisplayMode = 'full';
         let allOrdersData = [];
+        let allUsersData = [];
         
-        // Gift item image state tracking
         let giftImageIndices = {};
 
         const savedUser = localStorage.getItem('quickmart_user');
@@ -2095,6 +2298,148 @@
             }
         }
 
+        // ========== SETTINGS POPUP FUNCTIONS ==========
+        function showSettingsPopup() {
+            if (!loggedInUser) {
+                showLoginPopup();
+                alert('Please login to access settings');
+                return;
+            }
+            
+            // Load current user data into settings form
+            document.getElementById('settingsName').value = loggedInUser.name || '';
+            document.getElementById('settingsPhone').value = loggedInUser.phone || '';
+            
+            if (loggedInUser.profileImage) {
+                document.getElementById('settingsProfilePreview').src = loggedInUser.profileImage;
+            } else {
+                document.getElementById('settingsProfilePreview').src = 'https://via.placeholder.com/80?text=Profile';
+            }
+            
+            // Load saved address if exists
+            if (loggedInUser.savedAddress) {
+                document.getElementById('settingsHouseNo').value = loggedInUser.savedAddress.houseNo || '';
+                document.getElementById('settingsAddress').value = loggedInUser.savedAddress.address || '';
+                document.getElementById('settingsLandmark').value = loggedInUser.savedAddress.landmark || '';
+            } else {
+                document.getElementById('settingsHouseNo').value = '';
+                document.getElementById('settingsAddress').value = '';
+                document.getElementById('settingsLandmark').value = '';
+            }
+            
+            document.getElementById('settingsCity').value = 'Aizawl';
+            
+            document.getElementById('settingsPopup').classList.add('show');
+            document.getElementById('backdrop').classList.add('show');
+        }
+        
+        window.closeSettingsPopup = function() {
+            document.getElementById('settingsPopup').classList.remove('show');
+            document.getElementById('backdrop').classList.remove('show');
+        };
+        
+        window.updateSettingsProfileImage = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.match('image.*')) {
+                alert('Please select a valid image file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    
+                    let width = img.width;
+                    let height = img.height;
+                    const maxDimension = 800;
+                    
+                    if (width > height && width > maxDimension) {
+                        height = (height * maxDimension) / width;
+                        width = maxDimension;
+                    } else if (height > maxDimension) {
+                        width = (width * maxDimension) / height;
+                        height = maxDimension;
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.5);
+                    document.getElementById('settingsProfilePreview').src = optimizedDataUrl;
+                    window.settingsProfileImageData = optimizedDataUrl;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+        
+        window.saveSettings = async function() {
+            if (!loggedInUser) return;
+            
+            const saveBtn = document.querySelector('.settings-save-btn');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = 'Saving...';
+            saveBtn.disabled = true;
+            
+            try {
+                const userId = loggedInUser.uid;
+                const updatedName = document.getElementById('settingsName').value.trim();
+                const updatedHouseNo = document.getElementById('settingsHouseNo').value.trim();
+                const updatedAddress = document.getElementById('settingsAddress').value.trim();
+                const updatedLandmark = document.getElementById('settingsLandmark').value.trim();
+                const updatedCity = document.getElementById('settingsCity').value;
+                const updatedProfileImage = window.settingsProfileImageData || loggedInUser.profileImage;
+                
+                if (!updatedName) {
+                    alert('Name cannot be empty');
+                    return;
+                }
+                
+                const updateData = {
+                    name: updatedName
+                };
+                
+                if (updatedProfileImage) {
+                    updateData.profileImage = updatedProfileImage;
+                }
+                
+                // Save address if provided
+                if (updatedHouseNo || updatedAddress || updatedLandmark) {
+                    updateData.savedAddress = {
+                        houseNo: updatedHouseNo,
+                        address: updatedAddress,
+                        landmark: updatedLandmark,
+                        city: updatedCity
+                    };
+                }
+                
+                await db.collection('users').doc(userId).update(updateData);
+                
+                // Update local user object
+                loggedInUser.name = updatedName;
+                if (updatedProfileImage) loggedInUser.profileImage = updatedProfileImage;
+                if (updateData.savedAddress) loggedInUser.savedAddress = updateData.savedAddress;
+                
+                localStorage.setItem('quickmart_user', JSON.stringify(loggedInUser));
+                
+                updateProfileUI();
+                closeSettingsPopup();
+                alert('Settings saved successfully!');
+                
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                alert('Error saving settings: ' + error.message);
+            } finally {
+                saveBtn.textContent = originalText;
+                saveBtn.disabled = false;
+            }
+        };
+
         // ========== SUPPORT POPUP FUNCTIONS ==========
         function showSupportPopup() {
             document.getElementById('supportPopup').classList.add('show');
@@ -2152,7 +2497,6 @@
             slideTrackGift.innerHTML = '';
             
             giftProducts.forEach(product => {
-                // Initialize image index for this product if not exists
                 if (giftImageIndices[product.id] === undefined) {
                     giftImageIndices[product.id] = 0;
                 }
@@ -2180,7 +2524,6 @@
             });
         }
 
-        // ========== CHANGE GIFT IMAGE FUNCTION ==========
         window.changeGiftImage = function(productId, direction) {
             const product = products.find(p => p.id === productId);
             if (!product || !product.images) return;
@@ -2191,7 +2534,6 @@
             
             giftImageIndices[productId] = newIndex;
             
-            // Find and update the specific gift card
             const slideTrack = document.getElementById('slideTrackGift');
             const cards = slideTrack.children;
             for (let i = 0; i < cards.length; i++) {
@@ -2208,7 +2550,6 @@
             }
         };
 
-        // ========== RENDER KITCHEN ESSENTIALS ==========
         function renderKitchenEssentials() {
             const kitchenProducts = products.filter(p => p.tag === 'Kitchen');
             const slideTrackKitchen = document.getElementById('slideTrackKitchen');
@@ -2233,7 +2574,6 @@
             });
         }
 
-        // ========== RENDER PRODUCTS ==========
         function renderProducts(productsToRender = products) {
             const mizominuteSpecialProducts = productsToRender.filter(p => p.tag === 'MizoMinute').slice(0, 20);
             const snacksProducts = productsToRender.filter(p => p.tag === 'Snacks');
@@ -2246,7 +2586,6 @@
             const electronicsProducts = productsToRender.filter(p => p.tag === 'Electronics');
             const tobaccoProducts = productsToRender.filter(p => p.tag === 'Tobacco');
             
-            // MizoMinute Special slider (TOP)
             const slideTrack0 = document.getElementById('slideTrack0');
             if (slideTrack0) {
                 slideTrack0.innerHTML = '';
@@ -2267,7 +2606,6 @@
                 });
             }
             
-            // Snacks slider
             const slideTrack1 = document.getElementById('slideTrack1');
             if (slideTrack1) {
                 slideTrack1.innerHTML = '';
@@ -2288,7 +2626,6 @@
                 });
             }
 
-            // Drinks slider
             const slideTrack7 = document.getElementById('slideTrack7');
             if (slideTrack7) {
                 slideTrack7.innerHTML = '';
@@ -2309,10 +2646,8 @@
                 });
             }
 
-            // Render Gift Items
             renderGiftItems();
 
-            // Frozen slider
             const slideTrack8 = document.getElementById('slideTrack8');
             if (slideTrack8) {
                 slideTrack8.innerHTML = '';
@@ -2333,7 +2668,6 @@
                 });
             }
 
-            // Lunch & Dinner slider
             const slideTrack3 = document.getElementById('slideTrack3');
             if (slideTrack3) {
                 slideTrack3.innerHTML = '';
@@ -2354,10 +2688,8 @@
                 });
             }
 
-            // Render Kitchen Essentials (NEW)
             renderKitchenEssentials();
 
-            // Flowers slider
             const slideTrack2 = document.getElementById('slideTrack2');
             if (slideTrack2) {
                 slideTrack2.innerHTML = '';
@@ -2378,7 +2710,6 @@
                 });
             }
 
-            // Skincare slider
             const slideTrack4 = document.getElementById('slideTrack4');
             if (slideTrack4) {
                 slideTrack4.innerHTML = '';
@@ -2399,7 +2730,6 @@
                 });
             }
 
-            // Mizo Product slider
             const slideTrack9 = document.getElementById('slideTrack9');
             if (slideTrack9) {
                 slideTrack9.innerHTML = '';
@@ -2420,7 +2750,6 @@
                 });
             }
 
-            // Electronics slider
             const slideTrack5 = document.getElementById('slideTrack5');
             if (slideTrack5) {
                 slideTrack5.innerHTML = '';
@@ -2441,7 +2770,6 @@
                 });
             }
 
-            // TOBACCO slider - LAST SLIDE
             const slideTrack6 = document.getElementById('slideTrack6');
             if (slideTrack6) {
                 slideTrack6.innerHTML = '';
@@ -2462,7 +2790,6 @@
                 });
             }
             
-            // PRODUCT GRID - remaining products
             const productGrid = document.getElementById('productGrid');
             if (productGrid) {
                 productGrid.innerHTML = '';
@@ -2485,16 +2812,25 @@
             }
         }
 
+        // Fixed search function - only shows relevant results
         window.searchProducts = function() {
             const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             if (searchTerm === '') {
                 renderProducts(products);
                 return;
             }
+            // Filter products by name or description containing the search term
             const filteredProducts = products.filter(product => 
                 product.name.toLowerCase().includes(searchTerm) || 
                 product.description.toLowerCase().includes(searchTerm)
             );
+            
+            // Show message if no results found
+            const productGrid = document.getElementById('productGrid');
+            if (filteredProducts.length === 0 && productGrid) {
+                productGrid.innerHTML = '<div class="not-found-msg"><i class="fas fa-search"></i> No products found matching "' + searchTerm + '"</div>';
+            }
+            
             renderProducts(filteredProducts);
         };
 
@@ -2504,7 +2840,6 @@
             }
         });
 
-        // Slider navigation for all sliders including Gift and Kitchen
         const sliders = [
             { left: 'slideLeft0', right: 'slideRight0', wrapper: 'slideTrackWrapper0' },
             { left: 'slideLeft1', right: 'slideRight1', wrapper: 'slideTrackWrapper1' },
@@ -2530,7 +2865,6 @@
             }
         });
 
-        // ========== CART FUNCTIONS ==========
         window.addToCart = function(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
@@ -2665,7 +2999,6 @@
             document.getElementById('backdrop').classList.remove('show');
         });
 
-        // ========== COMMENT FUNCTIONS ==========
         window.openImageModal = function(productId) {
             if (!loggedInUser) {
                 localStorage.setItem('pendingCommentProduct', productId);
@@ -2817,51 +3150,87 @@
             }
         };
 
-        // ========== TRACKING ORDER FUNCTIONS ==========
+        // Updated status display function for better tracking sync
         function getStatusDisplay(status) {
             const statuses = {
                 'pending': { text: 'Pending', icon: '🕐', class: 'status-pending' },
                 'confirmed': { text: 'Confirmed', icon: '✅', class: 'status-confirmed' },
+                'on-the-way': { text: 'On the Way', icon: '🚚', class: 'status-out-for-delivery' },
                 'out-for-delivery': { text: 'Out for Delivery', icon: '🚚', class: 'status-out-for-delivery' },
                 'delivered': { text: 'Delivered', icon: '🎉', class: 'status-delivered' },
-                'cancelled': { text: 'Cancelled', icon: '❌', class: 'status-cancelled' }
+                'cancelled': { text: 'Cancelled', icon: '❌', class: 'status-cancelled' },
+                'out-of-stock': { text: 'Out of Stock', icon: '📦', class: 'status-cancelled' }
             };
             return statuses[status] || statuses['pending'];
         }
         
+        // Updated tracking timeline that reflects the exact admin updates
         function getTrackingTimeline(order) {
             const status = order.status || 'pending';
+            
+            // Define steps with proper display mapping
             const steps = [
-                { key: 'pending', title: 'Order Placed', icon: '📝' },
-                { key: 'confirmed', title: 'Order Confirmed', icon: '✅' },
-                { key: 'out-for-delivery', title: 'Out for Delivery', icon: '🚚' },
-                { key: 'delivered', title: 'Delivered', icon: '🎉' }
+                { key: 'pending', title: 'Order Confirmed', displayText: 'Pending', icon: '📝' },
+                { key: 'confirmed', title: 'Order Confirmed', displayText: 'Confirmed', icon: '✅' },
+                { key: 'out-for-delivery', title: 'Out for Delivery', displayText: 'On the Way', icon: '🚚' },
+                { key: 'delivered', title: 'Delivered', displayText: 'Delivered', icon: '🎉' }
             ];
             
+            // Map status to step key
+            let currentStepKey = 'pending';
+            let displayMessage = '';
+            
+            if (status === 'confirmed') {
+                currentStepKey = 'confirmed';
+                displayMessage = 'Confirmed';
+            } else if (status === 'on-the-way' || status === 'out-for-delivery') {
+                currentStepKey = 'out-for-delivery';
+                displayMessage = 'On the Way';
+            } else if (status === 'delivered') {
+                currentStepKey = 'delivered';
+                displayMessage = 'Delivered';
+            } else if (status === 'cancelled') {
+                currentStepKey = 'cancelled';
+                displayMessage = 'Cancelled';
+            } else if (status === 'out-of-stock') {
+                currentStepKey = 'out-of-stock';
+                displayMessage = 'Out of Stock';
+            }
+            
             const statusOrder = ['pending', 'confirmed', 'out-for-delivery', 'delivered'];
-            const currentStepIndex = statusOrder.indexOf(status);
+            const currentStepIndex = statusOrder.indexOf(currentStepKey);
+            
+            // Handle cancelled/out-of-stock separately
+            if (status === 'cancelled') {
+                return `<div class="tracking-timeline"><div class="timeline-step"><div class="step-icon">❌</div><div class="step-content"><div class="step-title">Order Cancelled</div><div class="step-date">Your order has been cancelled</div></div></div></div>`;
+            }
+            if (status === 'out-of-stock') {
+                return `<div class="tracking-timeline"><div class="timeline-step"><div class="step-icon">📦</div><div class="step-content"><div class="step-title">Out of Stock</div><div class="step-date">Product is currently out of stock</div></div></div></div>`;
+            }
             
             let timelineHtml = '<div class="tracking-timeline">';
             
             steps.forEach((step, index) => {
                 let stepStatus = '';
                 let stepDate = '';
+                let stepDisplayText = step.displayText;
                 
                 if (index < currentStepIndex) {
                     stepStatus = 'completed';
                     if (step.key === 'pending') stepDate = order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
-                    if (step.key === 'confirmed') stepDate = order.confirmedAt ? new Date(order.confirmedAt).toLocaleString() : '';
+                    if (step.key === 'confirmed') stepDate = order.confirmedAt ? new Date(order.confirmedAt).toLocaleString() : order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
                     if (step.key === 'out-for-delivery') stepDate = order.dispatchDate ? new Date(order.dispatchDate).toLocaleString() : '';
                     if (step.key === 'delivered') stepDate = order.deliveredDate ? new Date(order.deliveredDate).toLocaleString() : '';
-                } else if (index === currentStepIndex && status !== 'delivered' && status !== 'cancelled') {
+                } else if (index === currentStepIndex) {
                     stepStatus = 'active';
+                    stepDisplayText = displayMessage;
                 }
                 
                 timelineHtml += `
                     <div class="timeline-step ${stepStatus}">
                         <div class="step-icon">${step.icon}</div>
                         <div class="step-content">
-                            <div class="step-title">${step.title}</div>
+                            <div class="step-title">${step.title} – ${stepDisplayText}</div>
                             <div class="step-date">${stepDate || (stepStatus === 'active' ? 'In Progress' : 'Pending')}</div>
                         </div>
                     </div>
@@ -2897,6 +3266,7 @@
                         </div>
                         <div style="font-size: 13px; color: #666; margin: 10px 0;"><i class="far fa-calendar-alt"></i> ${orderDate}</div>
                         ${deliveryTime ? `<div class="delivery-time-badge"><i class="fas fa-clock"></i> ${deliveryTime}</div>` : ''}
+                        ${getTrackingTimeline(order)}
                         <div style="margin: 12px 0;"><strong>Items:</strong></div>
                 `;
                 order.items.forEach(item => {
@@ -2939,6 +3309,11 @@
         }
         
         // ========== ORDER LINKS ==========
+        document.getElementById('settingsLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSettingsPopup();
+        });
+        
         document.getElementById('yourOrderLink').addEventListener('click', async (e) => {
             e.preventDefault();
             if(!loggedInUser) { showLoginPopup(); return; }
@@ -2971,12 +3346,10 @@
         
         document.getElementById('emailSupportBtn').addEventListener('click', showEmailSupport);
         
-        // Login button for non-logged in users
         document.getElementById('loginOnlyBtn').addEventListener('click', () => {
             showLoginPopup();
         });
         
-        // ========== AUTH FUNCTIONS ==========
         window.handleAuth = async function() {
             const phone = document.getElementById('loginPhone').value.trim();
             const errorElement = document.getElementById('loginErrorMessage');
@@ -2996,7 +3369,7 @@
                 if (currentAuthMode === 'login') {
                     if (userDoc.exists) {
                         const userData = userDoc.data();
-                        const userForStorage = { uid: userId, name: userData.name, phone: phone, profileImage: userData.profileImage || null };
+                        const userForStorage = { uid: userId, name: userData.name, phone: phone, profileImage: userData.profileImage || null, savedAddress: userData.savedAddress || null };
                         localStorage.setItem('quickmart_user', JSON.stringify(userForStorage));
                         loggedInUser = userForStorage;
                         closeLoginPopup();
@@ -3115,8 +3488,21 @@
             if (!loggedInUser) { showLoginPopup(); return; }
             if (cart.length === 0) { alert('Your cart is empty'); return; }
             const { subtotal, handlingCharge, smallCartCharge, deliveryCharge, grandTotal } = window.currentCartCharges || calculateChargesByTotal(cart.reduce((s,i)=>s+i.price*i.quantity,0));
+            
+            // Auto-fill with saved address if exists
+            if (loggedInUser.savedAddress) {
+                document.getElementById('deliveryHouseNo').value = loggedInUser.savedAddress.houseNo || '';
+                document.getElementById('deliveryAddress').value = loggedInUser.savedAddress.address || '';
+                document.getElementById('deliveryLandmark').value = loggedInUser.savedAddress.landmark || '';
+            } else {
+                document.getElementById('deliveryHouseNo').value = '';
+                document.getElementById('deliveryAddress').value = '';
+                document.getElementById('deliveryLandmark').value = '';
+            }
+            
             document.getElementById('deliveryName').value = loggedInUser.name || '';
             document.getElementById('deliveryPhone').value = loggedInUser.phone || '';
+            document.getElementById('deliveryEmail').value = '';
             let summaryHtml = '';
             cart.forEach(item => { summaryHtml += `<div class="summary-item"><span>${item.name} x ${item.quantity}</span><span>₹${item.price * item.quantity}</span></div>`; });
             document.getElementById('summaryItems').innerHTML = summaryHtml;
@@ -3195,6 +3581,14 @@
                 const orderRef = await db.collection('orders').add(orderData);
                 const orderId = orderRef.id.slice(-8).toUpperCase();
                 
+                // Save address to user profile after first order
+                const savedAddress = { houseNo, address, landmark, city };
+                await db.collection('users').doc(loggedInUser.uid).update({
+                    savedAddress: savedAddress
+                });
+                loggedInUser.savedAddress = savedAddress;
+                localStorage.setItem('quickmart_user', JSON.stringify(loggedInUser));
+                
                 await sendOrderConfirmationEmails(orderData, orderId);
                 
                 cart = [];
@@ -3223,19 +3617,183 @@
         window.closeSuccessModal = function() { document.getElementById('successModal').classList.remove('show'); document.getElementById('backdrop').classList.remove('show'); };
         window.trackOrder = function() { closeSuccessModal(); document.getElementById('trackOrderLink').click(); };
         window.closeOrderDetailsModal = function() { document.getElementById('orderDetailsModal').classList.remove('show'); document.getElementById('backdrop').classList.remove('show'); };
-        window.closeAllModals = function() { document.querySelectorAll('.show').forEach(el=>el.classList.remove('show')); closeLoginPopup(); closeImageModal(); closeCheckoutModal(); closeSuccessModal(); closeOrderDetailsModal(); closeSupportPopup(); document.getElementById('cartSidebar').classList.remove('open'); };
+        window.closeAllModals = function() { document.querySelectorAll('.show').forEach(el=>el.classList.remove('show')); closeLoginPopup(); closeImageModal(); closeCheckoutModal(); closeSuccessModal(); closeOrderDetailsModal(); closeSupportPopup(); closeSettingsPopup(); document.getElementById('cartSidebar').classList.remove('open'); };
 
-        // Admin Functions
         function openAdminLogin() { document.getElementById('adminLoginModal').classList.add('show'); document.getElementById('backdrop').classList.add('show'); }
         function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.remove('show'); document.getElementById('backdrop').classList.remove('show'); document.getElementById('adminPassword').value = ''; }
-        window.verifyAdminLogin = function() { if (document.getElementById('adminPassword').value === 'Keimah@2026') { isAdminLoggedIn = true; closeAdminLoginModal(); document.getElementById('adminPanel').classList.add('show'); document.getElementById('backdrop').classList.add('show'); loadAllOrdersForAdmin(); } else alert('Incorrect password!'); };
+        window.verifyAdminLogin = function() { 
+            if (document.getElementById('adminPassword').value === 'Keimah@2026') { 
+                isAdminLoggedIn = true; 
+                closeAdminLoginModal(); 
+                document.getElementById('adminPanel').classList.add('show'); 
+                document.getElementById('backdrop').classList.add('show'); 
+                loadAllOrdersForAdmin();
+                loadAllUsersForAdmin();
+            } else { 
+                alert('Incorrect password!'); 
+            } 
+        };
         function closeAdminPanel() { document.getElementById('adminPanel').classList.remove('show'); document.getElementById('backdrop').classList.remove('show'); }
-        async function loadAllOrdersForAdmin() { const adminOrdersList = document.getElementById('adminOrdersList'); adminOrdersList.innerHTML = '<div class="loading-spinner">Loading...</div>'; try { const snapshot = await db.collection('orders').orderBy('createdAt','desc').get(); allOrdersData = []; snapshot.forEach(doc=>allOrdersData.push({id:doc.id,...doc.data()})); displayAdminOrders(allOrdersData); } catch(e){ adminOrdersList.innerHTML = `<div style="color:red;">Error: ${e.message}</div>`; } }
-        function displayAdminOrders(orders) { const container = document.getElementById('adminOrdersList'); if(!orders.length){ container.innerHTML='<div style="text-align:center;">No orders</div>'; return; } let html=''; orders.forEach(order=>{ const orderId=order.id.slice(-8).toUpperCase(); const status=order.status||'pending'; const sd=getStatusDisplay(status); html+=`<div class="admin-order-item"><div class="admin-order-header"><div><strong>#${orderId}</strong><br><small>${new Date(order.createdAt).toLocaleString()}</small></div><span class="status-badge ${sd.class}">${sd.icon} ${sd.text}</span></div><div><strong>${order.userInfo.name}</strong> | ${order.userInfo.phone}</div><div>${order.deliveryInfo.address}</div><div style="margin:10px 0;">${order.items.map(i=>`${i.name} x${i.quantity}`).join(', ')}</div><div><strong>Total: ₹${order.grandTotal}</strong></div><div><select id="status-${order.id}" class="admin-status-select"><option value="pending" ${status==='pending'?'selected':''}>Pending</option><option value="confirmed" ${status==='confirmed'?'selected':''}>Confirmed</option><option value="out-for-delivery" ${status==='out-for-delivery'?'selected':''}>Out for Delivery</option><option value="delivered" ${status==='delivered'?'selected':''}>Delivered</option><option value="cancelled" ${status==='cancelled'?'selected':''}>Cancelled</option></select><button class="admin-update-btn" onclick="updateOrderStatus('${order.id}')">Update</button></div><div style="margin-top:10px;"><select id="delivery-time-${order.id}" class="admin-delivery-select">${['Deliver in 5 Minutes','Deliver in 10 Minutes','Deliver in 15 Minutes','Deliver in 20 Minutes','Deliver in 30 Minutes','Deliver in 40 Minutes','Deliver in 50 Minutes','Deliver in 55 Minutes'].map(t=>`<option value="${t}" ${order.deliveryTime===t?'selected':''}>${t}</option>`).join('')}</select><button class="admin-delivery-btn" onclick="updateDeliveryTime('${order.id}')">Update Delivery</button></div></div>`; }); container.innerHTML=html; }
-        window.updateOrderStatus = async function(orderId){ const newStatus=document.getElementById(`status-${orderId}`).value; await db.collection('orders').doc(orderId).update({status:newStatus,lastUpdated:new Date().toISOString()}); alert('Status updated'); loadAllOrdersForAdmin(); };
-        window.updateDeliveryTime = async function(orderId){ const newTime=document.getElementById(`delivery-time-${orderId}`).value; await db.collection('orders').doc(orderId).update({deliveryTime:newTime,lastUpdated:new Date().toISOString()}); alert(`Delivery time: ${newTime}`); loadAllOrdersForAdmin(); };
-        window.filterAdminOrders = function(){ const term=document.getElementById('adminSearchInput').value.trim().toLowerCase(); if(!term) displayAdminOrders(allOrdersData); else displayAdminOrders(allOrdersData.filter(o=>o.userInfo.name.toLowerCase().includes(term)||o.userInfo.phone.includes(term))); };
-        window.clearAdminSearch = function(){ document.getElementById('adminSearchInput').value=''; displayAdminOrders(allOrdersData); };
+        
+        // Load all users for admin to view profile pictures
+        async function loadAllUsersForAdmin() {
+            try {
+                const usersSnapshot = await db.collection('users').get();
+                allUsersData = [];
+                usersSnapshot.forEach(doc => {
+                    allUsersData.push({ id: doc.id, ...doc.data() });
+                });
+                displayAdminUsers(allUsersData);
+            } catch (error) {
+                console.error('Error loading users:', error);
+                const usersGrid = document.getElementById('adminUsersGrid');
+                if (usersGrid) usersGrid.innerHTML = `<div style="color:red; text-align:center;">Error loading users: ${error.message}</div>`;
+            }
+        }
+        
+        function displayAdminUsers(users) {
+            const usersGrid = document.getElementById('adminUsersGrid');
+            if (!users.length) {
+                usersGrid.innerHTML = '<div style="text-align:center; padding:40px;">No users found</div>';
+                return;
+            }
+            let html = '';
+            users.forEach(user => {
+                const profileImage = user.profileImage || 'https://via.placeholder.com/100?text=User';
+                const address = user.savedAddress ? `${user.savedAddress.houseNo}, ${user.savedAddress.address}` : 'No address saved';
+                html += `
+                    <div class="user-card">
+                        <img class="user-avatar" src="${profileImage}" alt="${user.name || 'User'}" onerror="this.src='https://via.placeholder.com/100?text=User'">
+                        <div class="user-name">${escapeHtml(user.name || 'No Name')}</div>
+                        <div class="user-phone">${user.phone || 'No Phone'}</div>
+                        <div class="user-address-badge"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(address)}</div>
+                    </div>
+                `;
+            });
+            usersGrid.innerHTML = html;
+        }
+        
+        // Admin tab switching
+        let adminCurrentTab = 'orders';
+        document.getElementById('adminOrdersTab').addEventListener('click', () => {
+            adminCurrentTab = 'orders';
+            document.getElementById('adminOrdersTab').style.background = '#87CEEB';
+            document.getElementById('adminOrdersTab').style.color = 'white';
+            document.getElementById('adminUsersTab').style.background = '#e0e0e0';
+            document.getElementById('adminUsersTab').style.color = '#333';
+            document.getElementById('adminOrdersList').style.display = 'block';
+            document.getElementById('adminUsersGrid').style.display = 'none';
+            document.getElementById('adminSearchBox').style.display = 'flex';
+            loadAllOrdersForAdmin();
+        });
+        document.getElementById('adminUsersTab').addEventListener('click', () => {
+            adminCurrentTab = 'users';
+            document.getElementById('adminUsersTab').style.background = '#87CEEB';
+            document.getElementById('adminUsersTab').style.color = 'white';
+            document.getElementById('adminOrdersTab').style.background = '#e0e0e0';
+            document.getElementById('adminOrdersTab').style.color = '#333';
+            document.getElementById('adminOrdersList').style.display = 'none';
+            document.getElementById('adminUsersGrid').style.display = 'grid';
+            document.getElementById('adminSearchBox').style.display = 'none';
+            loadAllUsersForAdmin();
+        });
+        
+        async function loadAllOrdersForAdmin() { 
+            const adminOrdersList = document.getElementById('adminOrdersList'); 
+            adminOrdersList.innerHTML = '<div class="loading-spinner">Loading...</div>'; 
+            try { 
+                const snapshot = await db.collection('orders').orderBy('createdAt','desc').get(); 
+                allOrdersData = []; 
+                snapshot.forEach(doc=>allOrdersData.push({id:doc.id,...doc.data()})); 
+                displayAdminOrders(allOrdersData); 
+            } catch(e){ 
+                adminOrdersList.innerHTML = `<div style="color:red;">Error: ${e.message}</div>`; 
+            } 
+        }
+        
+        function displayAdminOrders(orders) { 
+            const container = document.getElementById('adminOrdersList'); 
+            if(!orders.length){ container.innerHTML='<div style="text-align:center;">No orders</div>'; return; } 
+            let html=''; 
+            orders.forEach(order=>{ 
+                const orderId=order.id.slice(-8).toUpperCase(); 
+                const status=order.status||'pending'; 
+                const sd=getStatusDisplay(status); 
+                html+=`<div class="admin-order-item"><div class="admin-order-header"><div><strong>#${orderId}</strong><br><small>${new Date(order.createdAt).toLocaleString()}</small></div><span class="status-badge ${sd.class}">${sd.icon} ${sd.text}</span></div><div><strong>${order.userInfo.name}</strong> | ${order.userInfo.phone}</div><div>${order.deliveryInfo.address}</div><div style="margin:10px 0;">${order.items.map(i=>`${i.name} x${i.quantity}`).join(', ')}</div><div><strong>Total: ₹${order.grandTotal}</strong></div>
+                <div>
+                    <select id="status-${order.id}" class="admin-status-select">
+                        <option value="pending" ${status==='pending'?'selected':''}>Pending</option>
+                        <option value="confirmed" ${status==='confirmed'?'selected':''}>Confirmed</option>
+                        <option value="out-of-stock" ${status==='out-of-stock'?'selected':''}>Out of Stock</option>
+                        <option value="cancelled" ${status==='cancelled'?'selected':''}>Cancel</option>
+                    </select>
+                    <button class="admin-update-btn" onclick="updateOrderStatus('${order.id}')">Update Order Confirmed</button>
+                </div>
+                <div style="margin-top:10px;">
+                    <select id="delivery-status-${order.id}" class="admin-status-select">
+                        <option value="pending" ${status==='pending'?'selected':''}>Pending</option>
+                        <option value="on-the-way" ${status==='on-the-way'?'selected':''}>On the Way</option>
+                        <option value="out-of-stock" ${status==='out-of-stock'?'selected':''}>Out of Stock</option>
+                    </select>
+                    <button class="admin-delivery-btn" onclick="updateDeliveryStatus('${order.id}')">Update Out for Delivery</button>
+                </div>
+                <div style="margin-top:10px;">
+                    <select id="delivered-status-${order.id}" class="admin-status-select">
+                        <option value="pending" ${status==='pending'?'selected':''}>Pending</option>
+                        <option value="delivered" ${status==='delivered'?'selected':''}>Delivered</option>
+                    </select>
+                    <button class="admin-update-btn" onclick="updateDeliveredStatus('${order.id}')">Update Delivered</button>
+                </div>
+                <div style="margin-top:10px;"><select id="delivery-time-${order.id}" class="admin-delivery-select">${['Deliver in 5 Minutes','Deliver in 10 Minutes','Deliver in 15 Minutes','Deliver in 20 Minutes','Deliver in 30 Minutes','Deliver in 40 Minutes','Deliver in 50 Minutes','Deliver in 55 Minutes'].map(t=>`<option value="${t}" ${order.deliveryTime===t?'selected':''}>${t}</option>`).join('')}</select><button class="admin-delivery-btn" onclick="updateDeliveryTime('${order.id}')">Update Delivery</button></div></div>`; 
+            }); 
+            container.innerHTML=html; 
+        }
+        
+        window.updateOrderStatus = async function(orderId){ 
+            const newStatus=document.getElementById(`status-${orderId}`).value; 
+            const updateData = {status:newStatus,lastUpdated:new Date().toISOString()};
+            if (newStatus === 'confirmed') updateData.confirmedAt = new Date().toISOString();
+            await db.collection('orders').doc(orderId).update(updateData); 
+            alert('Order status updated'); 
+            loadAllOrdersForAdmin(); 
+        };
+        
+        window.updateDeliveryStatus = async function(orderId){ 
+            const newStatus=document.getElementById(`delivery-status-${orderId}`).value; 
+            const updateData = {status:newStatus,lastUpdated:new Date().toISOString()};
+            if (newStatus === 'on-the-way') updateData.dispatchDate = new Date().toISOString();
+            await db.collection('orders').doc(orderId).update(updateData); 
+            alert('Delivery status updated'); 
+            loadAllOrdersForAdmin(); 
+        };
+        
+        window.updateDeliveredStatus = async function(orderId){ 
+            const newStatus=document.getElementById(`delivered-status-${orderId}`).value; 
+            const updateData = {status:newStatus,lastUpdated:new Date().toISOString()};
+            if (newStatus === 'delivered') updateData.deliveredDate = new Date().toISOString();
+            await db.collection('orders').doc(orderId).update(updateData); 
+            alert('Delivery status updated'); 
+            loadAllOrdersForAdmin(); 
+        };
+        
+        window.updateDeliveryTime = async function(orderId){ 
+            const newTime=document.getElementById(`delivery-time-${orderId}`).value; 
+            await db.collection('orders').doc(orderId).update({deliveryTime:newTime,lastUpdated:new Date().toISOString()}); 
+            alert(`Delivery time: ${newTime}`); 
+            loadAllOrdersForAdmin(); 
+        };
+        
+        window.filterAdminOrders = function(){ 
+            const term=document.getElementById('adminSearchInput').value.trim().toLowerCase(); 
+            if(!term) displayAdminOrders(allOrdersData); 
+            else displayAdminOrders(allOrdersData.filter(o=>o.userInfo.name.toLowerCase().includes(term)||o.userInfo.phone.includes(term))); 
+        };
+        
+        window.clearAdminSearch = function(){ 
+            document.getElementById('adminSearchInput').value=''; 
+            displayAdminOrders(allOrdersData); 
+        };
+        
         document.getElementById('adminTriggerArea').addEventListener('dblclick',()=>openAdminLogin());
         document.addEventListener('keydown',(e)=>{ if(e.ctrlKey&&e.shiftKey&&e.key==='A'){ e.preventDefault(); openAdminLogin(); } });
         
@@ -3245,7 +3803,6 @@
             }, 500);
         }
 
-        // Initialize
         renderProducts(products);
         updateCartUI();
         updateProfileUI();
