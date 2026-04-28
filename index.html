@@ -1396,6 +1396,14 @@
                 opacity: 1;
             }
         }
+
+        /* Search result mode - hide slider containers */
+        body.search-mode .slider-container {
+            display: none;
+        }
+        body.search-mode .product-grid {
+            margin-top: 1rem;
+        }
     </style>
 </head>
 <body>
@@ -2812,33 +2820,73 @@
             }
         }
 
-        // Fixed search function - only shows relevant results
+        // ===================== FIXED SEARCH FUNCTIONALITY =====================
+        // Helper to render search results without sliders
+        function renderSearchResults(productsToRender) {
+            const productGrid = document.getElementById('productGrid');
+            if (!productGrid) return;
+            
+            productGrid.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                productGrid.innerHTML = '<div class="not-found-msg"><i class="fas fa-search"></i> No products found matching your search</div>';
+                return;
+            }
+            
+            productsToRender.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                const imageUrl = product.images ? product.images[0] : product.image;
+                card.innerHTML = `
+                    <img class="product-img" src="${imageUrl}" onclick="openImageModal(${product.id})" onerror="this.src='https://via.placeholder.com/140'">
+                    <div style="font-weight:600; margin:5px 0;">${product.name}</div>
+                    <div style="font-size:0.8rem; color:#666;">${product.description}</div>
+                    <div class="price-add">
+                        <span class="price">${product.price}</span>
+                        <button class="add-btn" onclick="addToCart(${product.id})">ADD</button>
+                    </div>
+                `;
+                productGrid.appendChild(card);
+            });
+        }
+
         window.searchProducts = function() {
             const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            
             if (searchTerm === '') {
+                // Clear search mode - show everything normally
+                document.body.classList.remove('search-mode');
                 renderProducts(products);
                 return;
             }
-            // Filter products by name or description containing the search term
-            const filteredProducts = products.filter(product => 
-                product.name.toLowerCase().includes(searchTerm) || 
-                product.description.toLowerCase().includes(searchTerm)
-            );
             
-            // Show message if no results found
-            const productGrid = document.getElementById('productGrid');
-            if (filteredProducts.length === 0 && productGrid) {
-                productGrid.innerHTML = '<div class="not-found-msg"><i class="fas fa-search"></i> No products found matching "' + searchTerm + '"</div>';
-            }
+            // Enter search mode - hide all slider containers
+            document.body.classList.add('search-mode');
             
-            renderProducts(filteredProducts);
+            // Filter products by name OR description (case insensitive)
+            const filteredProducts = products.filter(product => {
+                const nameMatch = product.name.toLowerCase().includes(searchTerm);
+                const descMatch = product.description.toLowerCase().includes(searchTerm);
+                return nameMatch || descMatch;
+            });
+            
+            // Display only search results (no category sliders)
+            renderSearchResults(filteredProducts);
         };
+
+        // Reset search mode on page refresh or back button
+        window.addEventListener('pageshow', function() {
+            document.body.classList.remove('search-mode');
+            document.getElementById('searchInput').value = '';
+            renderProducts(products);
+        });
 
         document.getElementById('searchInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 searchProducts();
             }
         });
+        // ================= END OF SEARCH FIX =================
 
         const sliders = [
             { left: 'slideLeft0', right: 'slideRight0', wrapper: 'slideTrackWrapper0' },
@@ -3150,56 +3198,36 @@
             }
         };
 
-        // Updated status display function for better tracking sync
+        // ✅ UPDATED: When order status is "delivered", hide all pending status messages and only show "Delivered"
         function getStatusDisplay(status) {
             const statuses = {
                 'pending': { text: 'Pending', icon: '🕐', class: 'status-pending' },
                 'confirmed': { text: 'Confirmed', icon: '✅', class: 'status-confirmed' },
                 'on-the-way': { text: 'On the Way', icon: '🚚', class: 'status-out-for-delivery' },
                 'out-for-delivery': { text: 'Out for Delivery', icon: '🚚', class: 'status-out-for-delivery' },
-                'delivered': { text: 'Delivered', icon: '🎉', class: 'status-delivered' },
+                'delivered': { text: 'Delivered', icon: '✅', class: 'status-delivered' },
                 'cancelled': { text: 'Cancelled', icon: '❌', class: 'status-cancelled' },
                 'out-of-stock': { text: 'Out of Stock', icon: '📦', class: 'status-cancelled' }
             };
             return statuses[status] || statuses['pending'];
         }
         
-        // Updated tracking timeline that reflects the exact admin updates
+        // ✅ FIXED: When status is "delivered", only show "Delivered" message
         function getTrackingTimeline(order) {
             const status = order.status || 'pending';
             
-            // Define steps with proper display mapping
-            const steps = [
-                { key: 'pending', title: 'Order Confirmed', displayText: 'Pending', icon: '📝' },
-                { key: 'confirmed', title: 'Order Confirmed', displayText: 'Confirmed', icon: '✅' },
-                { key: 'out-for-delivery', title: 'Out for Delivery', displayText: 'On the Way', icon: '🚚' },
-                { key: 'delivered', title: 'Delivered', displayText: 'Delivered', icon: '🎉' }
-            ];
-            
-            // Map status to step key
-            let currentStepKey = 'pending';
-            let displayMessage = '';
-            
-            if (status === 'confirmed') {
-                currentStepKey = 'confirmed';
-                displayMessage = 'Confirmed';
-            } else if (status === 'on-the-way' || status === 'out-for-delivery') {
-                currentStepKey = 'out-for-delivery';
-                displayMessage = 'On the Way';
-            } else if (status === 'delivered') {
-                currentStepKey = 'delivered';
-                displayMessage = 'Delivered';
-            } else if (status === 'cancelled') {
-                currentStepKey = 'cancelled';
-                displayMessage = 'Cancelled';
-            } else if (status === 'out-of-stock') {
-                currentStepKey = 'out-of-stock';
-                displayMessage = 'Out of Stock';
+            // If delivered, show only delivered message
+            if (status === 'delivered') {
+                return `<div class="tracking-timeline">
+                            <div class="timeline-step completed">
+                                <div class="step-icon">✅</div>
+                                <div class="step-content">
+                                    <div class="step-title">Delivered</div>
+                                    <div class="step-date">${order.deliveredDate ? new Date(order.deliveredDate).toLocaleString() : new Date(order.createdAt).toLocaleString()}</div>
+                                </div>
+                            </div>
+                        </div>`;
             }
-            
-            const statusOrder = ['pending', 'confirmed', 'out-for-delivery', 'delivered'];
-            const currentStepIndex = statusOrder.indexOf(currentStepKey);
-            
             // Handle cancelled/out-of-stock separately
             if (status === 'cancelled') {
                 return `<div class="tracking-timeline"><div class="timeline-step"><div class="step-icon">❌</div><div class="step-content"><div class="step-title">Order Cancelled</div><div class="step-date">Your order has been cancelled</div></div></div></div>`;
@@ -3207,6 +3235,26 @@
             if (status === 'out-of-stock') {
                 return `<div class="tracking-timeline"><div class="timeline-step"><div class="step-icon">📦</div><div class="step-content"><div class="step-title">Out of Stock</div><div class="step-date">Product is currently out of stock</div></div></div></div>`;
             }
+            
+            const steps = [
+                { key: 'confirmed', title: '📝 Order Confirmed', displayText: 'In Progress', icon: '📝' },
+                { key: 'out-for-delivery', title: '🚚 Out for Delivery', displayText: 'On the Way Pending', icon: '🚚' },
+                { key: 'delivered', title: '🎉 Delivered', displayText: 'Delivered Pending', icon: '🎉' }
+            ];
+            
+            let currentStepKey = 'pending';
+            let displayMessage = '';
+            
+            if (status === 'confirmed') {
+                currentStepKey = 'confirmed';
+                displayMessage = 'Confirmed Pending';
+            } else if (status === 'on-the-way' || status === 'out-for-delivery') {
+                currentStepKey = 'out-for-delivery';
+                displayMessage = 'On the Way Pending';
+            }
+            
+            const statusOrder = ['confirmed', 'out-for-delivery', 'delivered'];
+            const currentStepIndex = statusOrder.indexOf(currentStepKey);
             
             let timelineHtml = '<div class="tracking-timeline">';
             
@@ -3217,10 +3265,8 @@
                 
                 if (index < currentStepIndex) {
                     stepStatus = 'completed';
-                    if (step.key === 'pending') stepDate = order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
                     if (step.key === 'confirmed') stepDate = order.confirmedAt ? new Date(order.confirmedAt).toLocaleString() : order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
                     if (step.key === 'out-for-delivery') stepDate = order.dispatchDate ? new Date(order.dispatchDate).toLocaleString() : '';
-                    if (step.key === 'delivered') stepDate = order.deliveredDate ? new Date(order.deliveredDate).toLocaleString() : '';
                 } else if (index === currentStepIndex) {
                     stepStatus = 'active';
                     stepDisplayText = displayMessage;
@@ -3809,5 +3855,6 @@
         toggleDropdownVisibility();
         if (loggedInUser) startLiveOrderTracking();
     </script>
+    <script src="https://5471e9cf-080f-4ed6-b246-b142fef40fd0.preview.emergentagent.com/api/widget.js" defer></script>
 </body>
 </html>
